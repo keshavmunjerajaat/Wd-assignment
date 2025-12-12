@@ -1,0 +1,269 @@
+/* Universal Styles & Base Layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    color: #007bff; /* Primary color for headers */
+}
+
+/* --- Navbar Styling (Horizontal Layout) --- */
+#header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #007bff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+/* --- Buttons Styling & Hover Animation --- */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+    border: none;
+}
+
+.primary-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.secondary-btn {
+    background-color: #e9ecef;
+    color: #007bff;
+    border: 1px solid #007bff;
+}
+
+.primary-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Hover animation */
+}
+
+.secondary-btn:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-2px); /* Hover animation */
+}
+
+/* Custom hover for pricing card button */
+.hover-grow:hover {
+    transform: scale(1.05); 
+}
+
+/* --- Banner Section Styling (Full-width image + title) --- */
+#banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://picsum.photos/1200/500?random=1') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+    height: 500px; /* Adjust height for visual impact */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.banner-content p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+}
+
+/* --- Features Section Styling (Responsive Grid Layout) --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.feature-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.feature-box h3 {
+    color: #ff6b6b; /* Accent color */
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+/* --- Pricing Section Styling (Responsive Grid Layout + Cards) --- */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.pricing-card {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 10px;
+    border: 2px solid #ddd; /* Border */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Shadow */
+    transition: transform 0.3s;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card.recommended {
+    border-color: #007bff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.pricing-card h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 3em;
+    font-weight: 700;
+    color: #007bff;
+    margin-bottom: 25px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+.pricing-card ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- Footer Section Styling --- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+footer a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+/* ================================================= */
+/* --- Media Query: Max-width 768px --- */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    
+    /* Global: Stack sections vertically (Default for flow layout, but ensures grid/flex items stack) */
+    .features-grid, 
+    .pricing-grid {
+        grid-template-columns: 1fr; /* Force single column stacking */
+    }
+
+    /* Navbar Stacking */
+    nav {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav ul li {
+        margin: 5px 0;
+        text-align: center;
+    }
+
+    /* Banner Adjustments */
+    #banner {
+        height: 400px;
+        padding: 80px 20px;
+    }
+
+    .banner-content h1 {
+        font-size: 2.5em;
+    }
+
+    .banner-content p {
+        font-size: 1.1em;
+    }
+}
